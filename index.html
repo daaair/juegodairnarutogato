@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINOBI GATO: CHAKRA SHOWDOWN</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Asian/Anime Feeling and UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Cinzel:wght@500;700;900&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --chakra-blue: #00d2ff;
+            --sharingan-red: #ff2a2a;
+            --uzumaki-orange: #ff7700;
+            --konoha-green: #1b4d3e;
+            --scroll-parchment: #f4edd2;
+            --dark-forest: #090c10;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-forest);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(27, 77, 62, 0.15) 0%, rgba(9, 12, 16, 1) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ff7700' fill-opacity='0.02'%3E%3Cpath fill-rule='evenodd' d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7z'/%3E%3C/g%3E%3C/svg%3E");
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .font-ninja {
+            font-family: 'Shojumaru', cursive;
+        }
+
+        .font-marker {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Shinobi Glow effects */
+        .glow-orange {
+            text-shadow: 0 0 10px var(--uzumaki-orange), 0 0 20px var(--uzumaki-orange);
+        }
+        .glow-blue {
+            text-shadow: 0 0 10px var(--chakra-blue), 0 0 20px var(--chakra-blue);
+        }
+        .glow-red {
+            text-shadow: 0 0 10px var(--sharingan-red), 0 0 25px var(--sharingan-red);
+        }
+
+        .border-glow-orange {
+            border-color: var(--uzumaki-orange);
+            box-shadow: 0 0 15px rgba(255, 119, 0, 0.35);
+        }
+        .border-glow-red {
+            border-color: var(--sharingan-red);
+            box-shadow: 0 0 15px rgba(255, 42, 42, 0.35);
+        }
+
+        /* Traditional Japanese Scroll Styling */
+        .scroll-container {
+            background-color: var(--scroll-parchment);
+            background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 0);
+            background-size: 16px 16px;
+            color: #3e2723;
+            border-left: 12px solid #8d6e63;
+            border-right: 12px solid #8d6e63;
+            border-radius: 4px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Parchment scroll scrollbar */
+        .scroll-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+        .scroll-scrollbar::-webkit-scrollbar-thumb {
+            background: #8d6e63;
+            border-radius: 3px;
+        }
+
+        /* Tic-Tac-Toe Cell Style (Tatami & Wood) */
+        .cell-shinobi {
+            aspect-ratio: 1;
+            background: #151a22;
+            border: 3px solid #2e3846;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cell-shinobi:hover {
+            border-color: var(--uzumaki-orange);
+            box-shadow: inset 0 0 15px rgba(255, 119, 0, 0.2), 0 0 10px rgba(255, 119, 0, 0.2);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        /* Sharingan Spin animation */
+        @keyframes spin-sharingan {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .sharingan-active {
+            animation: spin-sharingan 4s linear infinite;
+        }
+
+        /* Rasengan Swirl Animation */
+        @keyframes swirl-rasengan {
+            0% { transform: scale(0.9) rotate(0deg); filter: brightness(1); }
+            50% { transform: scale(1.1) rotate(180deg); filter: brightness(1.3); }
+            100% { transform: scale(0.9) rotate(360deg); filter: brightness(1); }
+        }
+        .rasengan-active {
+            animation: swirl-rasengan 2s ease-in-out infinite;
+        }
+
+        /* Amaterasu burn effect */
+        @keyframes flame-flicker {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); filter: contrast(1.2); }
+        }
+        .amaterasu-cell {
+            animation: flame-flicker 0.4s infinite alternate;
+            background: radial-gradient(circle, #000 30%, #4a0000 80%) !important;
+        }
+
+        /* Shinobi Button style */
+        .shinobi-btn {
+            position: relative;
+            background: #1e2630;
+            border: 2px solid #ff7700;
+            color: #ff7700;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            clip-path: polygon(12px 0px, 100% 0px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0px 100%, 0px 12px);
+        }
+
+        .shinobi-btn:hover {
+            background: #ff7700;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 119, 0, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .shinobi-btn-red {
+            border: 2px solid var(--sharingan-red);
+            color: var(--sharingan-red);
+        }
+        .shinobi-btn-red:hover {
+            background: var(--sharingan-red);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 42, 42, 0.6);
+        }
+
+        /* Decorative Kunai background */
+        .kunai-deco {
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Laser chakra winning line */
+        .chakra-line {
+            position: absolute;
+            height: 6px;
+            z-index: 50;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-4">
+
+    <!-- Header / Konoha Bar -->
+    <header class="w-full max-w-6xl mx-auto px-4 mt-3">
+        <div class="flex flex-wrap justify-between items-center border-b-4 border-orange-500 bg-[#0f141c]/90 p-3 rounded-t-lg backdrop-blur-md">
+            <div class="flex items-center gap-3">
+                <div class="h-4 w-4 rounded-full bg-orange-500 animate-ping shadow-[0_0_10px_#ff7700]"></div>
+                <span class="font-mono text-xs tracking-widest text-orange-400">ESTADO_CHAKRA: ESTABLE // EXAMEN CHUNIN ACTIVO</span>
+            </div>
+            
+            <div class="flex items-center gap-4 mt-2 sm:mt-0">
+                <!-- Sound System -->
+                <button id="bg-sound-btn" class="text-xs font-mono flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-700 rounded text-slate-400 hover:text-orange-400 hover:border-orange-500 transition-all">
+                    <i class="fa-solid fa-music" id="music-icon"></i>
+                    <span id="music-text">MÚSICA: OFF</span>
+                </button>
+                <button id="sfx-btn" class="text-xs font-mono flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-700 rounded text-orange-400 hover:text-red-500 hover:border-red-500 transition-all">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>FX: ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="w-full max-w-6xl mx-auto px-4 my-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Side: Config & Shinobi Difficulty -->
+        <section class="lg:col-span-4 flex flex-col gap-4">
+            <!-- Game Mode and Rank Node Selector -->
+            <div class="border-2 border-slate-800 bg-[#0d121a]/95 p-5 rounded-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-[2px] bg-orange-500"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-[2px] bg-red-600"></div>
+                
+                <h2 class="font-ninja text-sm font-bold tracking-wider text-orange-500 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-scroll text-xs"></i> MODO DE COMBATE
+                </h2>
+                
+                <!-- Match System Selector -->
+                <div class="mb-4">
+                    <label class="block text-xs font-mono text-slate-400 uppercase tracking-widest mb-2">SELECCIÓN DE ENCUENTRO</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-pve" class="py-2 text-xs font-bold rounded border transition-all bg-orange-500/10 text-orange-400 border-orange-500" onclick="setGameMode('pve')">
+                            <i class="fa-solid fa-scroll mr-1"></i> VS RIVAL IA
+                        </button>
+                        <button id="btn-pvp" class="py-2 text-xs font-bold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-red-500 hover:text-red-400" onclick="setGameMode('pvp')">
+                            <i class="fa-solid fa-user-friends mr-1"></i> COMBATE LOCAL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progressive Difficulty Levels Campaign -->
+                <div id="difficulty-wrapper" class="mb-4 transition-opacity duration-300">
+                    <label class="block text-xs font-mono text-slate-400 uppercase tracking-widest mb-2">
+                        OPONENTES SHINOBI (DIFICULTAD)
+                    </label>
+                    <div class="flex flex-col gap-2">
+                        
+                        <!-- Level 1: Academy Student -->
+                        <button id="diff-1" class="w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-emerald-950/20 text-emerald-400 border-emerald-500/80" onclick="setDifficulty(1)">
+                            <span class="flex items-center gap-2">
+                                <span class="bg-emerald-500 text-black px-1.5 py-0.5 rounded font-bold">1</span>
+                                ESTUDIANTE DE ACADEMIA
+                            </span>
+                            <i class="fa-solid fa-feather text-emerald-400"></i>
+                        </button>
+                        
+                        <!-- Level 2: Genin -->
+                        <button id="diff-2" class="w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-yellow-500 hover:text-yellow-400" onclick="setDifficulty(2)">
+                            <span class="flex items-center gap-2">
+                                <span id="badge-2" class="bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold">2</span>
+                                GENIN DE KONOHA
+                            </span>
+                            <i id="lock-2" class="fa-solid fa-lock text-slate-500"></i>
+                        </button>
+                        
+                        <!-- Level 3: Jonin -->
+                        <button id="diff-3" class="w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-orange-500 hover:text-orange-400" onclick="setDifficulty(3)">
+                            <span class="flex items-center gap-2">
+                                <span id="badge-3" class="bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold">3</span>
+                                JONIN DE ÉLITE
+                            </span>
+                            <i id="lock-3" class="fa-solid fa-lock text-slate-500"></i>
+                        </button>
+                        
+                        <!-- Level 4: Sannin -->
+                        <button id="diff-4" class="w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-[#00d2ff] hover:text-[#00d2ff]" onclick="setDifficulty(4)">
+                            <span class="flex items-center gap-2">
+                                <span id="badge-4" class="bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold">4</span>
+                                NIVEL SANNIN (MINIMAX)
+                            </span>
+                            <i id="lock-4" class="fa-solid fa-lock text-slate-500"></i>
+                        </button>
+
+                        <!-- Level 5: Akatsuki -->
+                        <button id="diff-5" class="w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-red-500 hover:text-red-400" onclick="setDifficulty(5)">
+                            <span class="flex items-center gap-2">
+                                <span id="badge-5" class="bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold font-ninja">A</span>
+                                INFILTRACIÓN AKATSUKI
+                            </span>
+                            <i id="lock-5" class="fa-solid fa-lock text-red-500/80"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2 text-[10px] text-slate-500 font-mono text-center">
+                        * Supera al rival para desbloquear el siguiente rango de combate.
+                    </div>
+                </div>
+
+                <!-- Customizer (Choose Ninja Affiliation) -->
+                <div class="border-t border-slate-800/80 pt-4 mt-2">
+                    <label class="block text-xs font-mono text-slate-400 uppercase tracking-widest mb-2">CLAN AFILIADO</label>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-300">Fórmula de Chakra:</span>
+                        <div class="flex gap-2">
+                            <button id="symbol-x" class="px-3 py-1 text-xs font-bold rounded border border-orange-500 text-orange-500 bg-orange-500/10 hover:bg-orange-500/20" onclick="setUserSymbol('X')">UZUMAKI 🌀</button>
+                            <button id="symbol-o" class="px-3 py-1 text-xs font-bold rounded border border-slate-800 text-slate-400 hover:border-red-500 hover:text-red-500" onclick="setUserSymbol('O')">UCHIHA 🔴</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scoreboard Panel -->
+            <div class="border-2 border-slate-800 bg-[#0d121a]/95 p-5 rounded-lg relative">
+                <h2 class="font-ninja text-sm font-bold tracking-wider text-red-500 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-xs"></i> HISTORIAL DE BATALLA
+                </h2>
+                
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-slate-950/80 border border-orange-950/50 p-3 rounded flex flex-col justify-between">
+                        <span class="text-[9px] font-mono text-slate-400 tracking-wider">UZUMAKI (TÚ)</span>
+                        <span id="score-x" class="text-2xl font-marker text-orange-500 glow-orange">0</span>
+                    </div>
+                    <div class="bg-slate-950/80 border border-slate-800 p-3 rounded flex flex-col justify-between">
+                        <span class="text-[9px] font-mono text-slate-400 tracking-wider">REEMPLAZO (EMPATE)</span>
+                        <span id="score-draw" class="text-2xl font-marker text-slate-300">0</span>
+                    </div>
+                    <div class="bg-slate-950/80 border border-red-950/50 p-3 rounded flex flex-col justify-between">
+                        <span id="label-player-o" class="text-[9px] font-mono text-slate-400 tracking-wider">UCHIHA (IA)</span>
+                        <span id="score-o" class="text-2xl font-marker text-red-500 glow-red">0</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <button class="w-full py-1.5 text-xs font-mono text-slate-400 bg-slate-900/80 border border-slate-800 rounded hover:border-orange-500 hover:text-orange-500 transition-all flex items-center justify-center gap-2" onclick="resetScores()">
+                        <i class="fa-solid fa-rotate-right"></i> BORRAR PERGAMINOS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Center: The Grid and Main Interactive Arena -->
+        <section class="lg:col-span-5 flex flex-col items-center">
+            
+            <!-- Game Title Glow -->
+            <div class="text-center mb-4 relative">
+                <h1 class="text-3xl sm:text-4xl font-black tracking-widest font-ninja text-white relative inline-block">
+                    SHINOBI <span class="text-orange-500 glow-orange">GATO</span>
+                </h1>
+                <p class="text-xs font-cinzel tracking-[0.2em] text-red-500 uppercase mt-1 glow-red">EXAMEN CHUNIN • ENCUENTRO TÁCTICO</p>
+            </div>
+
+            <!-- Current Status / Turn -->
+            <div class="w-full mb-3 py-2 px-4 rounded border border-slate-800 bg-[#0c1017] text-center font-cinzel tracking-widest text-sm flex items-center justify-between" id="turn-banner">
+                <span class="text-slate-400 text-[10px] font-mono">CONCENTRACIÓN DE CHAKRA:</span>
+                <span id="turn-display" class="text-orange-500 glow-orange animate-pulse font-bold">ATACA JUGADOR [UZUMAKI]</span>
+            </div>
+
+            <!-- The Grid Container -->
+            <div class="relative w-full aspect-square max-w-[420px] bg-slate-950/80 p-3 rounded-xl border-2 border-orange-500/30 overflow-hidden">
+                <!-- Inner Decorative Brackets -->
+                <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-orange-500"></div>
+                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-red-500"></div>
+                <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-red-500"></div>
+                <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-orange-500"></div>
+                
+                <!-- Core 3x3 Grid -->
+                <div class="grid grid-cols-3 grid-rows-3 gap-2 h-full w-full relative" id="gato-board">
+                    <!-- Laser winning line will spawn inside this grid context -->
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="0" onclick="handleCellClick(0)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="1" onclick="handleCellClick(1)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="2" onclick="handleCellClick(2)"></div>
+                    
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="3" onclick="handleCellClick(3)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="4" onclick="handleCellClick(4)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="5" onclick="handleCellClick(5)"></div>
+                    
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="6" onclick="handleCellClick(6)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="7" onclick="handleCellClick(7)"></div>
+                    <div class="cell-shinobi rounded-lg flex items-center justify-center" data-index="8" onclick="handleCellClick(8)"></div>
+                </div>
+            </div>
+
+            <!-- Main control buttons -->
+            <div class="w-full max-w-[420px] mt-4 grid grid-cols-2 gap-3">
+                <button class="shinobi-btn py-3 text-xs tracking-wider font-ninja" onclick="restartBoard()">
+                    <i class="fa-solid fa-yin-yang mr-1"></i> REFORZAR CHAKRA
+                </button>
+                <button class="shinobi-btn shinobi-btn-red py-3 text-xs tracking-wider font-ninja" onclick="forceGridUnlock()">
+                    <i class="fa-solid fa-burst mr-1"></i> JUTSU SUSTITUCIÓN
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Side: The Scrolls of Jutsu Log -->
+        <section class="lg:col-span-4 flex flex-col gap-4">
+            <div class="scroll-container p-5 h-full flex flex-col min-h-[380px]">
+                <!-- Scroll Header -->
+                <div class="flex items-center justify-between border-b border-orange-900/30 pb-2 mb-3">
+                    <span class="font-cinzel text-xs font-bold text-amber-950 flex items-center gap-2">
+                        <i class="fa-solid fa-feather-pointed"></i> PERGAMINO_BATALLA_SHINOBI
+                    </span>
+                    <span class="font-mono text-[10px] text-amber-900/70">CHUNIN_RECORD</span>
+                </div>
+                
+                <!-- Scroll Interactive Content -->
+                <div id="terminal-logs" class="flex-grow overflow-y-auto scroll-scrollbar text-xs font-cinzel space-y-2 pr-1 max-h-[320px] text-amber-950">
+                    <div class="font-bold text-amber-900">&gt; EL EXAMEN CHUNIN HA COMENZADO...</div>
+                    <div class="text-amber-900/70">&gt; CANALIZANDO ENERGÍA ESPIRITUAL Y FÍSICA... BIEN</div>
+                    <div class="text-amber-900/70">&gt; ALINEANDO RUNAS NINJA... LISTO</div>
+                    <div class="text-emerald-800 font-bold">&gt; PERGAMINO DE FIRMA HABILITADO. ¡INVOCA TU CLAN!</div>
+                </div>
+
+                <div class="mt-3 border-t border-orange-900/20 pt-2 flex items-center gap-2">
+                    <span class="font-mono text-xs text-orange-800 font-bold">&gt; JUTSU:</span>
+                    <input type="text" id="terminal-input" class="bg-transparent border-none outline-none text-xs font-mono text-orange-900 placeholder-amber-800/40 w-full" placeholder="Escribe un ninjutsu... (help, sharingan)" onkeydown="handleTerminalCommand(event)">
+                </div>
+            </div>
+
+            <!-- Guide Box -->
+            <div class="border border-orange-900/40 bg-orange-950/10 p-3 rounded text-xs font-mono text-slate-400">
+                <p class="text-orange-500 font-bold mb-1"><i class="fa-solid fa-book-open"></i> REGISTRO DE COMBATE:</p>
+                <p>Derrota a tus enemigos de rango inferior para ascender. ¡El nivel 5 (Infiltración Akatsuki) activará de forma imprevista jutsus destructivos en tu contra!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Overlay Banner Modal for Game Over -->
+    <div id="winner-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md flex flex-col justify-center items-center z-50 hidden transition-all duration-300">
+        <div class="text-center p-8 max-w-md w-full border-2 border-orange-500 bg-[#0c1017] rounded-xl border-t-8 border-t-orange-500 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl"></div>
+            
+            <h3 id="modal-status" class="text-xs font-cinzel text-red-500 tracking-[0.2em] uppercase glow-red mb-2">VERDICTO DE CONSEJO</h3>
+            <h2 id="modal-title" class="text-3xl font-ninja text-white mb-4 tracking-wider uppercase">VICTORIA SHINOBI</h2>
+            
+            <p id="modal-desc" class="font-cinzel text-sm text-slate-400 mb-6">Tu concentración de chakra ha sido sublime. Has asegurado la victoria para tu clan.</p>
+            
+            <div class="flex justify-center gap-4">
+                <button class="shinobi-btn py-3 px-6 text-xs tracking-wider font-ninja" onclick="closeModalAndReset()">
+                    <i class="fa-solid fa-yin-yang mr-1"></i> NUEVA BATALLA
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer of the Web-app -->
+    <footer class="w-full text-center py-2 border-t border-slate-900 bg-[#06080b]/90 backdrop-blur">
+        <p class="font-mono text-[9px] text-slate-500 tracking-wider">
+            SHINOBI GATO 2026 // TECNOLOGÍA CHAKRA DE ALDEA OCULTA DE LA HOJA.
+        </p>
+    </footer>
+
+    <script>
+        // Web Audio API Synth logic for immersive sound FX & Naruto atmosphere
+        let audioCtx = null;
+        let ambientOsc = null;
+        let isMusicPlaying = false;
+        let isSfxEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Play Sound Effect (Native synthesized sounds matching ninja elements)
+        function playSfx(type) {
+            if (!isSfxEnabled) return;
+            initAudio();
+
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'kunai_clash') { // Sec clink
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(1400, now);
+                    osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } 
+                else if (type === 'rasengan') { // Pulsing swirl
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.linearRampToValueAtTime(680, now + 0.35);
+                    
+                    // Modulate pitch slightly for that roaring chakra
+                    const fm = audioCtx.createOscillator();
+                    const fmGain = audioCtx.createGain();
+                    fm.frequency.setValueAtTime(35, now);
+                    fmGain.gain.setValueAtTime(50, now);
+                    fm.connect(fmGain);
+                    fmGain.connect(osc.frequency);
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    
+                    fm.start(now);
+                    osc.start(now);
+                    fm.stop(now + 0.35);
+                    osc.stop(now + 0.35);
+                } 
+                else if (type === 'chidori') { // High pitch electric chirp
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(2000, now);
+                    osc.frequency.setValueAtTime(800, now + 0.08);
+                    osc.frequency.setValueAtTime(2500, now + 0.16);
+                    osc.frequency.setValueAtTime(500, now + 0.24);
+                    
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } 
+                else if (type === 'win') { // Happy pentatonic chord
+                    const notes = [293.66, 329.63, 392.00, 440.00, 587.33]; // D E G A D (Japanese Pentatonic style)
+                    notes.forEach((freq, idx) => {
+                        const subOsc = audioCtx.createOscillator();
+                        const subGain = audioCtx.createGain();
+                        subOsc.connect(subGain);
+                        subGain.connect(audioCtx.destination);
+                        
+                        subOsc.type = 'triangle';
+                        subOsc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        subGain.gain.setValueAtTime(0.12, now + idx * 0.1);
+                        subGain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+                        
+                        subOsc.start(now + idx * 0.1);
+                        subOsc.stop(now + idx * 0.1 + 0.4);
+                    });
+                } 
+                else if (type === 'lose') { // Deep sliding note
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.linearRampToValueAtTime(45, now + 0.7);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.7);
+                    osc.start(now);
+                    osc.stop(now + 0.7);
+                }
+                else if (type === 'draw') { // Steady vibration
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+                else if (type === 'amaterasu') { // Rumbling explosion / burning fire
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(80, now);
+                    osc.frequency.linearRampToValueAtTime(200, now + 0.5);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (err) {
+                console.log("Audio synthesis error: ", err);
+            }
+        }
+
+        // Toggle ambient flute-like shakuhachi atmospheric sound
+        function toggleAmbientMusic() {
+            initAudio();
+
+            if (isMusicPlaying) {
+                if (ambientOsc) {
+                    try { ambientOsc.stop(); } catch(e){}
+                    ambientOsc = null;
+                }
+                isMusicPlaying = false;
+                document.getElementById('music-text').textContent = 'MÚSICA: OFF';
+                document.getElementById('music-icon').className = 'fa-solid fa-music';
+                addLog('SISTEMA: Concentración ambiental silenciada.', 'text-amber-900/60');
+            } else {
+                isMusicPlaying = true;
+                document.getElementById('music-text').textContent = 'MÚSICA: PLAYING';
+                document.getElementById('music-icon').className = 'fa-solid fa-yin-yang text-orange-500 animate-spin';
+                addLog('SISTEMA: Canalizando flauta de batalla ninja...', '#bf5f00');
+                playAmbientLoop();
+            }
+        }
+
+        function playAmbientLoop() {
+            if (!isMusicPlaying) return;
+            try {
+                const now = audioCtx.currentTime;
+                ambientOsc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                ambientOsc.type = 'sine';
+                
+                // Slow fluctuating pitch simulating natural wind/bamboo flute
+                const baseFreq = 220; // A3
+                ambientOsc.frequency.setValueAtTime(baseFreq, now);
+                ambientOsc.frequency.linearRampToValueAtTime(baseFreq * 1.2, now + 1.5);
+                ambientOsc.frequency.linearRampToValueAtTime(baseFreq * 1.5, now + 3);
+                ambientOsc.frequency.linearRampToValueAtTime(baseFreq * 1.0, now + 4.5);
+                ambientOsc.frequency.linearRampToValueAtTime(baseFreq, now + 6);
+
+                filter.type = 'lowpass';
+                filter.Q.setValueAtTime(1, now);
+                filter.frequency.setValueAtTime(800, now);
+
+                gain.gain.setValueAtTime(0.02, now);
+                gain.gain.linearRampToValueAtTime(0.02, now + 5.8);
+                gain.gain.linearRampToValueAtTime(0.001, now + 6); // End of segment
+
+                ambientOsc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                ambientOsc.start(now);
+                ambientOsc.stop(now + 6);
+
+                setTimeout(() => {
+                    if (isMusicPlaying) playAmbientLoop();
+                }, 5950);
+
+            } catch (e) {
+                console.log("Ambient context error", e);
+            }
+        }
+
+        document.getElementById('bg-sound-btn').addEventListener('click', toggleAmbientMusic);
+        document.getElementById('sfx-btn').addEventListener('click', () => {
+            isSfxEnabled = !isSfxEnabled;
+            const btn = document.getElementById('sfx-btn');
+            if (isSfxEnabled) {
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>FX: ON</span>`;
+                btn.className = "text-xs font-mono flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-700 rounded text-orange-400 hover:text-red-500 hover:border-red-500 transition-all";
+                playSfx('kunai_clash');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> <span>FX: OFF</span>`;
+                btn.className = "text-xs font-mono flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded text-slate-500 hover:border-slate-700 transition-all";
+            }
+        });
+    </script>
+
+    <script>
+        // Game variables
+        let boardState = Array(9).fill('');
+        let gameMode = 'pve'; // pve or pvp
+        let currentDifficulty = 1; // 1 to 5
+        let userSymbol = 'X'; // Uzumaki Clan is X
+        let botSymbol = 'O'; // Uchiha Clan is O
+        let currentTurn = 'X'; // Starts with X
+        let gameActive = true;
+
+        // Campaign state (stored in localStorage)
+        let unlockedLevels = [1];
+
+        // Scores
+        let scoreX = 0;
+        let scoreO = 0;
+        let scoreDraw = 0;
+
+        // Win Patterns
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+            [0, 4, 8], [2, 4, 6]             // diagonals
+        ];
+
+        // Log formatter
+        function addLog(text, colorHex = '#3e2723') {
+            const terminal = document.getElementById('terminal-logs');
+            const logItem = document.createElement('div');
+            
+            if (colorHex.startsWith('#') || colorHex.startsWith('rgba') || colorHex.startsWith('rgb')) {
+                logItem.style.color = colorHex;
+            } else {
+                logItem.className = colorHex;
+            }
+            
+            const time = new Date();
+            const timeStr = `[${time.toTimeString().split(' ')[0]}]`;
+            
+            logItem.innerHTML = `<span class="font-bold text-amber-900/60">${timeStr}</span> &gt; ${text}`;
+            terminal.appendChild(logItem);
+            
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // Initialize state
+        window.onload = function() {
+            const savedLevels = localStorage.getItem('shinobi_unlocked_levels');
+            if (savedLevels) {
+                unlockedLevels = JSON.parse(savedLevels);
+            }
+            updateCampaignUI();
+            addLog("EXAMEN: Rollos de desbloqueo ninja descifrados con éxito.", "#3e2723");
+        }
+
+        function updateCampaignUI() {
+            const levelConfigs = {
+                1: { id: "diff-1", badge: null, lock: null, colorClass: "bg-emerald-950/20 text-emerald-400 border-emerald-500/80 shadow-md" },
+                2: { id: "diff-2", badge: "badge-2", lock: "lock-2", colorClass: "bg-yellow-950/20 text-yellow-500 border-yellow-500/80 shadow-md" },
+                3: { id: "diff-3", badge: "badge-3", lock: "lock-3", colorClass: "bg-orange-950/20 text-orange-400 border-orange-500/80 shadow-md" },
+                4: { id: "diff-4", badge: "badge-4", lock: "lock-4", colorClass: "bg-cyan-950/20 text-[#00d2ff] border-[#00d2ff]/80 shadow-md" },
+                5: { id: "diff-5", badge: "badge-5", lock: "lock-5", colorClass: "bg-red-950/20 text-red-500 border-red-500/80 shadow-md" }
+            };
+
+            for (let lvl = 1; lvl <= 5; lvl++) {
+                const config = levelConfigs[lvl];
+                const btn = document.getElementById(config.id);
+                
+                // Reset styling
+                btn.className = "w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:opacity-80";
+
+                const isUnlocked = unlockedLevels.includes(lvl);
+                
+                if (lvl > 1) {
+                    const badge = document.getElementById(config.badge);
+                    const lockIcon = document.getElementById(config.lock);
+                    
+                    if (isUnlocked) {
+                        lockIcon.className = "fa-solid fa-unlock text-slate-400";
+                        badge.className = "bg-slate-800 text-slate-100 px-1.5 py-0.5 rounded font-bold";
+                    } else {
+                        lockIcon.className = "fa-solid fa-lock text-red-500/70";
+                        badge.className = "bg-red-950/60 text-red-400 px-1.5 py-0.5 rounded font-bold";
+                    }
+                }
+
+                if (currentDifficulty === lvl) {
+                    btn.className = `w-full flex items-center justify-between py-2 px-3 text-xs font-semibold rounded border transition-all ${config.colorClass}`;
+                }
+            }
+        }
+
+        function setDifficulty(level) {
+            playSfx('kunai_clash');
+            
+            if (gameMode === 'pvp') {
+                addLog("ERROR: No puedes seleccionar rango enemigo en modo local multijugador.", "text-red-700");
+                return;
+            }
+
+            if (!unlockedLevels.includes(level)) {
+                addLog(`BLOQUEO: Rango enemigo inalcanzable. Supera el rango actual para combatir.`, "text-red-700 font-bold");
+                playSfx('lose');
+                return;
+            }
+
+            currentDifficulty = level;
+            updateCampaignUI();
+
+            const levelNames = {
+                1: 'Estudiante de Academia',
+                2: 'Genin de Konoha',
+                3: 'Jonin de Élite',
+                4: 'Nivel Sannin (Minimax)',
+                5: 'Infiltración Akatsuki'
+            };
+
+            addLog(`SISTEMA: Has solicitado enfrentarte a un oponente: ${levelNames[level]}`, '#795548');
+            restartBoard();
+        }
+
+        function setGameMode(mode) {
+            playSfx('kunai_clash');
+            gameMode = mode;
+            
+            const btnPve = document.getElementById('btn-pve');
+            const btnPvp = document.getElementById('btn-pvp');
+            const diffWrap = document.getElementById('difficulty-wrapper');
+            const labelPlayerO = document.getElementById('label-player-o');
+
+            if (mode === 'pve') {
+                btnPve.className = "py-2 text-xs font-bold rounded border transition-all bg-orange-500/10 text-orange-400 border-orange-500";
+                btnPvp.className = "py-2 text-xs font-bold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-red-500 hover:text-red-400";
+                diffWrap.style.opacity = "1";
+                diffWrap.style.pointerEvents = "auto";
+                labelPlayerO.textContent = `UCHIHA (IA) [${botSymbol}]`;
+                addLog('JUEGO: Cambiado a combate individual vs IA.', '#a1887f');
+            } else {
+                btnPvp.className = "py-2 text-xs font-bold rounded border transition-all bg-red-500/10 text-red-400 border-red-500";
+                btnPve.className = "py-2 text-xs font-bold rounded border transition-all bg-slate-900/50 text-slate-400 border-slate-800 hover:border-orange-500 hover:text-orange-400";
+                diffWrap.style.opacity = "0.3";
+                diffWrap.style.pointerEvents = "none";
+                labelPlayerO.textContent = `PLAYER 2 [${botSymbol}]`;
+                addLog('JUEGO: Cambiado a combate local entre shinobis.', '#a1887f');
+            }
+            restartBoard();
+        }
+
+        function setUserSymbol(sym) {
+            playSfx('kunai_clash');
+            userSymbol = sym;
+            botSymbol = sym === 'X' ? 'O' : 'X';
+            
+            const btnX = document.getElementById('symbol-x');
+            const btnO = document.getElementById('symbol-o');
+            const labelPlayerO = document.getElementById('label-player-o');
+
+            if (sym === 'X') {
+                btnX.className = "px-3 py-1 text-xs font-bold rounded border border-orange-500 text-orange-500 bg-orange-500/10";
+                btnO.className = "px-3 py-1 text-xs font-bold rounded border border-slate-800 text-slate-400 hover:border-red-500 hover:text-red-500";
+            } else {
+                btnO.className = "px-3 py-1 text-xs font-bold rounded border border-red-500 text-red-500 bg-red-500/10";
+                btnX.className = "px-3 py-1 text-xs font-bold rounded border border-slate-800 text-slate-400 hover:border-orange-500 hover:text-orange-500";
+            }
+            
+            if (gameMode === 'pve') {
+                labelPlayerO.textContent = `UCHIHA (IA) [${botSymbol}]`;
+            } else {
+                labelPlayerO.textContent = `PLAYER 2 [${botSymbol}]`;
+            }
+
+            addLog(`EXAMEN: Firma de chakra vinculada con el Clan ${sym === 'X' ? 'UZUMAKI 🌀' : 'UCHIHA 🔴'}`, '#ff7700');
+            restartBoard();
+        }
+    </script>
+
+    <script>
+        function handleCellClick(index) {
+            if (!gameActive || boardState[index] !== '') return;
+
+            // Prevent user acting if it's the machine's turn in PvE
+            if (gameMode === 'pve' && currentTurn === botSymbol) return;
+
+            makeMove(index, currentTurn);
+
+            if (gameActive && gameMode === 'pve') {
+                updateTurnDisplay();
+                addLog(`IA preparando sello de manos...`, 'text-blue-800');
+                
+                setTimeout(() => {
+                    makeBotMove();
+                }, 500 + Math.random() * 500); // Latency simulator
+            }
+        }
+
+        // SVG Symbols for Clan Uzumaki & Clan Uchiha
+        const uzumakiSVG = `
+            <svg class="rasengan-active w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="42" stroke="#ff7700" stroke-width="4" fill="none" opacity="0.3" />
+                <path d="M50 15 C 30 15, 20 30, 20 45 C 20 60, 35 75, 50 75 C 65 75, 75 65, 75 52 C 75 40, 62 32, 50 32 C 40 32, 34 38, 34 47 C 34 54, 42 58, 48 58 C 53 58, 56 54, 56 50 C 56 47, 51 45, 48 47" 
+                      fill="none" stroke="#ff7700" stroke-width="8" stroke-linecap="round" />
+            </svg>
+        `;
+
+        const uchihaSVG = `
+            <svg class="sharingan-active w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Red Outer Eye ring -->
+                <circle cx="50" cy="50" r="42" stroke="#ff2a2a" stroke-width="5" fill="#200" />
+                <!-- Black Iris border -->
+                <circle cx="50" cy="50" r="26" stroke="#000" stroke-width="3" fill="none" />
+                <!-- Center pupil -->
+                <circle cx="50" cy="50" r="9" fill="#000" />
+                <!-- Tomoes -->
+                <!-- Tomoe 1 -->
+                <g transform="translate(50, 24) rotate(0)">
+                    <circle cx="0" cy="0" r="4.5" fill="#000" />
+                    <path d="M -4.5 0 Q -8 -6, 0 -9 Q -1 -4, -4.5 0" fill="#000" />
+                </g>
+                <!-- Tomoe 2 -->
+                <g transform="translate(72.5, 63) rotate(120)">
+                    <circle cx="0" cy="0" r="4.5" fill="#000" />
+                    <path d="M -4.5 0 Q -8 -6, 0 -9 Q -1 -4, -4.5 0" fill="#000" />
+                </g>
+                <!-- Tomoe 3 -->
+                <g transform="translate(27.5, 63) rotate(240)">
+                    <circle cx="0" cy="0" r="4.5" fill="#000" />
+                    <path d="M -4.5 0 Q -8 -6, 0 -9 Q -1 -4, -4.5 0" fill="#000" />
+                </g>
+            </svg>
+        `;
+
+        function makeMove(index, symbol) {
+            boardState[index] = symbol;
+            
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            
+            if (symbol === 'X') {
+                cell.innerHTML = uzumakiSVG;
+                playSfx('rasengan');
+                addLog(`JUTSU: [UZUMAKI 🌀] invocado en sector #${index + 1}`, 'text-orange-700 font-bold');
+            } else {
+                cell.innerHTML = uchihaSVG;
+                playSfx('chidori');
+                addLog(`JUTSU: [UCHIHA 🔴] invocado en sector #${index + 1}`, 'text-red-700 font-bold');
+            }
+
+            if (checkWin(boardState, symbol)) {
+                triggerVictory(symbol);
+            } else if (boardState.every(cell => cell !== '')) {
+                triggerDraw();
+            } else {
+                currentTurn = currentTurn === 'X' ? 'O' : 'X';
+                updateTurnDisplay();
+            }
+        }
+
+        function updateTurnDisplay() {
+            const banner = document.getElementById('turn-display');
+            if (currentTurn === 'X') {
+                banner.textContent = `ATACA JUGADOR [UZUMAKI]`;
+                banner.className = "text-orange-500 glow-orange animate-pulse font-bold";
+            } else {
+                if (gameMode === 'pve') {
+                    banner.textContent = `IA ANALIZANDO CON SHARINGAN`;
+                } else {
+                    banner.textContent = `ATACA JUGADOR [UCHIHA]`;
+                }
+                banner.className = "text-red-500 glow-red animate-pulse font-bold";
+            }
+        }
+
+        function checkWin(board, sym) {
+            return winPatterns.some(pattern => {
+                return pattern.every(index => board[index] === sym);
+            });
+        }
+
+        function getWinningLine(board, sym) {
+            return winPatterns.find(pattern => {
+                return pattern.every(index => board[index] === sym);
+            });
+        }
+
+        function makeBotMove() {
+            if (!gameActive) return;
+            
+            let targetIndex = null;
+
+            // Level 1: Academy Student (Pure random)
+            if (currentDifficulty === 1) {
+                targetIndex = getRandomMove();
+            } 
+            // Level 2: Genin (50% block or random)
+            else if (currentDifficulty === 2) {
+                if (Math.random() < 0.5) {
+                    targetIndex = getDefenseOrAttackMove();
+                }
+                if (targetIndex === null) targetIndex = getRandomMove();
+            } 
+            // Level 3: Jonin (Active tactical intelligence)
+            else if (currentDifficulty === 3) {
+                targetIndex = getDefenseOrAttackMove();
+                if (targetIndex === null) {
+                    if (boardState[4] === '') targetIndex = 4; // Occupy center
+                    else {
+                        const corners = [0, 2, 6, 8].filter(c => boardState[c] === '');
+                        if (corners.length > 0) targetIndex = corners[Math.floor(Math.random() * corners.length)];
+                        else targetIndex = getRandomMove();
+                    }
+                }
+            } 
+            // Level 4: Sannin (Minimax unbeatable)
+            else if (currentDifficulty === 4) {
+                targetIndex = getBestMoveMinimax();
+            }
+            // Level 5: Infiltración Akatsuki (Minimax + Random Destructive Jutsu!)
+            else if (currentDifficulty === 5) {
+                // Occasion of random substitution/destruction
+                if (Math.random() < 0.35) {
+                    executeAkatsukiDestructiveJutsu();
+                }
+                targetIndex = getBestMoveMinimax();
+            }
+
+            if (targetIndex !== null && targetIndex !== undefined && boardState[targetIndex] === '') {
+                makeMove(targetIndex, botSymbol);
+            } else if (gameActive) {
+                let fallback = getRandomMove();
+                if (fallback !== null) makeMove(fallback, botSymbol);
+            }
+        }
+
+        function getDefenseOrAttackMove() {
+            // 1. Can AI Win this turn?
+            for (let i = 0; i < 9; i++) {
+                if (boardState[i] === '') {
+                    boardState[i] = botSymbol;
+                    if (checkWin(boardState, botSymbol)) {
+                        boardState[i] = '';
+                        return i;
+                    }
+                    boardState[i] = '';
+                }
+            }
+
+            // 2. Can AI block the user?
+            for (let i = 0; i < 9; i++) {
+                if (boardState[i] === '') {
+                    boardState[i] = userSymbol;
+                    if (checkWin(boardState, userSymbol)) {
+                        boardState[i] = '';
+                        return i;
+                    }
+                    boardState[i] = '';
+                }
+            }
+            return null;
+        }
+
+        function getRandomMove() {
+            const emptyIndices = boardState
+                .map((val, idx) => val === '' ? idx : null)
+                .filter(val => val !== null);
+            if (emptyIndices.length === 0) return null;
+            return emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+        }
+
+        function getBestMoveMinimax() {
+            let bestScore = -Infinity;
+            let move = null;
+
+            for (let i = 0; i < 9; i++) {
+                if (boardState[i] === '') {
+                    boardState[i] = botSymbol;
+                    let score = minimax(boardState, 0, false);
+                    boardState[i] = '';
+                    if (score > bestScore) {
+                        bestScore = score;
+                        move = i;
+                    }
+                }
+            }
+            return move;
+        }
+
+        function minimax(board, depth, isMaximizing) {
+            if (checkWin(board, botSymbol)) return 10 - depth;
+            if (checkWin(board, userSymbol)) return depth - 10;
+            if (board.every(cell => cell !== '')) return 0;
+
+            if (isMaximizing) {
+                let bestScore = -Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = botSymbol;
+                        let score = minimax(board, depth + 1, false);
+                        board[i] = '';
+                        bestScore = Math.max(score, bestScore);
+                    }
+                }
+                return bestScore;
+            } else {
+                let bestScore = Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = userSymbol;
+                        let score = minimax(board, depth + 1, true);
+                        board[i] = '';
+                        bestScore = Math.min(score, bestScore);
+                    }
+                }
+                return bestScore;
+            }
+        }
+
+        function executeAkatsukiDestructiveJutsu() {
+            const userOccupied = [];
+            for (let i = 0; i < 9; i++) {
+                if (boardState[i] === userSymbol) userOccupied.push(i);
+            }
+
+            if (userOccupied.length > 0) {
+                playSfx('amaterasu');
+                const targetCellIndex = userOccupied[Math.floor(Math.random() * userOccupied.length)];
+                boardState[targetCellIndex] = ''; // Burn cell out
+                
+                const cellElement = document.querySelector(`[data-index="${targetCellIndex}"]`);
+                cellElement.innerHTML = '';
+                cellElement.classList.add('amaterasu-cell');
+                
+                setTimeout(() => {
+                    cellElement.classList.remove('amaterasu-cell');
+                }, 1200);
+
+                addLog(`AMATERASU: Llamas negras consumieron el chakra del sector #${targetCellIndex + 1}.`, '#ff2a2a font-bold');
+            }
+        }
+    </script>
+
+    <script>
+        function triggerVictory(winnerSymbol) {
+            gameActive = false;
+            highlightWinningCells(winnerSymbol);
+
+            if (winnerSymbol === 'X') {
+                scoreX++;
+                document.getElementById('score-x').textContent = scoreX;
+            } else {
+                scoreO++;
+                document.getElementById('score-o').textContent = scoreO;
+            }
+
+            if (gameMode === 'pve') {
+                if (winnerSymbol === userSymbol) {
+                    playSfx('win');
+                    
+                    const nextLevel = currentDifficulty + 1;
+                    if (nextLevel <= 5 && !unlockedLevels.includes(nextLevel)) {
+                        unlockedLevels.push(nextLevel);
+                        localStorage.setItem('shinobi_unlocked_levels', JSON.stringify(unlockedLevels));
+                        updateCampaignUI();
+                        
+                        showWinnerModal(
+                            "EXAMEN SUPERADO", 
+                            `¡VICTORIA DEL CLAN UZUMAKI!`, 
+                            `Has superado al oponente del Nivel ${currentDifficulty}. ¡Siguiente rango desbloqueado de forma permanente!`
+                        );
+                    } else {
+                        showWinnerModal(
+                            "EXAMEN SUPERADO", 
+                            `¡VICTORIA DEL CLAN UZUMAKI!`, 
+                            "Has demostrado poseer la voluntad de fuego de la Hoja. Camino de Hokage habilitado."
+                        );
+                    }
+                    addLog(`EXAMEN: Victoria del aspirante Uzumaki. Sello roto.`, '#ff7700');
+                } else {
+                    playSfx('lose');
+                    showWinnerModal(
+                        "CONSEJO DE GUERRA", 
+                        `DERROTA ANTE EL CLAN UCHIHA`, 
+                        "La técnica de ilusión (Genjutsu) del rival superó tu control de chakra."
+                    );
+                    addLog(`EXAMEN: Victoria del Clan Uchiha. Re-intenta canalizar tu chakra.`, '#ff2a2a');
+                }
+            } else {
+                playSfx('win');
+                showWinnerModal("COMBATE LOCAL", `GANADOR CLAN [${winnerSymbol === 'X' ? 'UZUMAKI' : 'UCHIHA'}]`, "El encuentro de entrenamiento shinobi ha finalizado con una clara superioridad de chakra.");
+                addLog(`REGISTRO: El encuentro de entrenamiento local favorece al Clan [${winnerSymbol}]`, '#795548');
+            }
+        }
+
+        function triggerDraw() {
+            gameActive = false;
+            scoreDraw++;
+            document.getElementById('score-draw').textContent = scoreDraw;
+            
+            playSfx('draw');
+            showWinnerModal("JUTSU EMPATE", "REEMPLAZO REDUNDANTE", "Ambos shinobis ejecutaron Jutsus de Sustitución al unísono. Ningún ataque ha impactado.");
+            addLog(`SISTEMA: El tablero ha colapsado en un bucle defensivo (Empate).`, '#3e2723');
+        }
+
+        function highlightWinningCells(winnerSymbol) {
+            const winIndices = getWinningLine(boardState, winnerSymbol);
+            if (!winIndices) return;
+
+            winIndices.forEach(idx => {
+                const cell = document.querySelector(`[data-index="${idx}"]`);
+                cell.style.borderColor = winnerSymbol === 'X' ? 'var(--uzumaki-orange)' : 'var(--sharingan-red)';
+                cell.style.boxShadow = winnerSymbol === 'X' ? '0 0 20px var(--uzumaki-orange)' : '0 0 20px var(--sharingan-red)';
+                cell.classList.add('scale-105', 'z-20');
+            });
+
+            // Drawing custom color line on the table
+            const board = document.getElementById('gato-board');
+            const cells = board.querySelectorAll('.cell-shinobi');
+            const startCell = cells[winIndices[0]].getBoundingClientRect();
+            const endCell = cells[winIndices[2]].getBoundingClientRect();
+            const boardRect = board.getBoundingClientRect();
+
+            const x1 = startCell.left - boardRect.left + startCell.width / 2;
+            const y1 = startCell.top - boardRect.top + startCell.height / 2;
+            const x2 = endCell.left - boardRect.left + endCell.width / 2;
+            const y2 = endCell.top - boardRect.top + endCell.height / 2;
+
+            const length = Math.hypot(x2 - x1, y2 - y1);
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+
+            const laser = document.createElement('div');
+            laser.className = 'chakra-line';
+            laser.style.width = `${length}px`;
+            laser.style.left = `${x1}px`;
+            laser.style.top = `${y1}px`;
+            laser.style.transformOrigin = '0 50%';
+            laser.style.transform = `rotate(${angle}deg)`;
+            
+            if (winnerSymbol === 'X') {
+                laser.style.background = 'linear-gradient(90deg, transparent, #fff, var(--uzumaki-orange), #fff, transparent)';
+                laser.style.boxShadow = '0 0 15px var(--uzumaki-orange)';
+            } else {
+                laser.style.background = 'linear-gradient(90deg, transparent, #fff, var(--sharingan-red), #fff, transparent)';
+                laser.style.boxShadow = '0 0 15px var(--sharingan-red)';
+            }
+
+            board.appendChild(laser);
+        }
+
+        function showWinnerModal(status, title, desc) {
+            document.getElementById('modal-status').textContent = status;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            
+            const modal = document.getElementById('winner-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModalAndReset() {
+            document.getElementById('winner-modal').classList.add('hidden');
+            document.getElementById('winner-modal').classList.remove('flex');
+            restartBoard();
+        }
+
+        function restartBoard() {
+            playSfx('kunai_clash');
+            boardState = Array(9).fill('');
+            gameActive = true;
+            
+            currentTurn = 'X';
+            updateTurnDisplay();
+
+            const board = document.getElementById('gato-board');
+            const lasers = board.querySelectorAll('.chakra-line');
+            lasers.forEach(laser => laser.remove());
+
+            const cells = board.querySelectorAll('.cell-shinobi');
+            cells.forEach(cell => {
+                cell.innerHTML = '';
+                cell.style.borderColor = '#2e3846';
+                cell.style.boxShadow = 'none';
+                cell.className = "cell-shinobi rounded-lg flex items-center justify-center";
+            });
+
+            addLog('SISTEMA: El campo de batalla se ha alineado con nuevo chakra.', '#795548');
+
+            if (gameMode === 'pve' && userSymbol === 'O') {
+                addLog(`IA preparando sello de manos...`, 'text-blue-800');
+                setTimeout(() => {
+                    makeBotMove();
+                }, 500);
+            }
+        }
+
+        function resetScores() {
+            playSfx('kunai_clash');
+            scoreX = 0;
+            scoreO = 0;
+            scoreDraw = 0;
+            document.getElementById('score-x').textContent = "0";
+            document.getElementById('score-o').textContent = "0";
+            document.getElementById('score-draw').textContent = "0";
+            addLog('HISTORIAL: Todos los rollos de batalla anteriores fueron destruidos.', '#ff2a2a');
+            restartBoard();
+        }
+
+        function forceGridUnlock() {
+            playSfx('lose');
+            addLog('JUTSU: Técnica de Reemplazo ejecutada. El tablero se ha purgado.', '#ff7700');
+            restartBoard();
+        }
+
+        function handleTerminalCommand(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('terminal-input');
+                const command = input.value.trim().toLowerCase();
+                
+                if (command === '') return;
+                
+                addLog(`JUTSU_INVOCADO: ${input.value}`, '#d84315');
+                
+                if (command === 'help') {
+                    addLog('JUTSUS DISPONIBLES: "unlock-all" (Bypass niveles), "kamui" (Tema oscuro), "konoha", "win-jutsu", "clear"', '#3e2723');
+                } else if (command === 'unlock-all') {
+                    playSfx('win');
+                    unlockedLevels = [1, 2, 3, 4, 5];
+                    localStorage.setItem('shinobi_unlocked_levels', JSON.stringify(unlockedLevels));
+                    updateCampaignUI();
+                    addLog('HACK SHINOBI: Todos los oponentes han sido desbloqueados para el examen.', '#ff2a2a font-bold');
+                } else if (command === 'win-jutsu') {
+                    if (gameActive) {
+                        addLog('SUPER-JUTSU: Forzando victoria del jugador Uzumaki...', '#00d2ff');
+                        triggerVictory(userSymbol);
+                    } else {
+                        addLog('ERROR: El combate ninja ya ha finalizado.', '#ff2a2a');
+                    }
+                } else if (command === 'kamui') {
+                    addLog('EJECUTANDO KAMUI: Dimensión oscura habilitada...', '#000000');
+                    document.body.style.backgroundImage = 'radial-gradient(circle at 50% 50%, #000 0%, #1a1515 100%)';
+                } else if (command === 'konoha') {
+                    addLog('BOSQUE DE LA HOJA: Habilitando follaje...', '#1b4d3e');
+                    document.body.style.backgroundImage = 'radial-gradient(circle at 50% 50%, #112d24 0%, #06120e 100%)';
+                } else if (command === 'clear') {
+                    document.getElementById('terminal-logs').innerHTML = '';
+                    addLog('PERGAMINO REGENERADO.', '#3e2723');
+                } else {
+                    addLog(`JUTSU FALLIDO: "${input.value}" no posee suficiente chakra o no existe.`, '#ff2a2a');
+                    playSfx('kunai_clash');
+                }
+                
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
